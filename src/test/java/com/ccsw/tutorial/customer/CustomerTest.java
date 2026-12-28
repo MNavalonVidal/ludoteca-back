@@ -120,9 +120,10 @@ public class CustomerTest {
 
         when(customerRepository.findById(NOT_EXISTS_CUSTOMER_ID)).thenReturn(Optional.empty());
 
-        assertThrows(Exception.class, () -> {
+        Exception ex = assertThrows(Exception.class, () -> {
             customerService.delete(NOT_EXISTS_CUSTOMER_ID);
         });
+        assertEquals("Not exists", ex.getMessage());
     }
 
     @Test
@@ -137,9 +138,10 @@ public class CustomerTest {
 
         when(customerRepository.findByNameIgnoreCase(CUSTOMER_NAME)).thenReturn(Optional.of(existingCustomer));
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
             customerService.save(null, dto);
         });
+        assertEquals("Ya existe un cliente con ese nombre", ex.getMessage());
 
         verify(customerRepository, never()).save(any(Customer.class));
     }
@@ -156,9 +158,10 @@ public class CustomerTest {
 
         when(customerRepository.findByNameIgnoreCase(CUSTOMER_NAME)).thenReturn(Optional.of(existingCustomer));
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
             customerService.save(EXISTS_CUSTOMER_ID, dto);
         });
+        assertEquals("Ya existe un cliente con ese nombre", ex.getMessage());
 
         verify(customerRepository, never()).save(any(Customer.class));
     }
