@@ -96,7 +96,8 @@ public class CustomerIT {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
-    public static final Long DELETE_CUSTOMER_ID = 2L;
+    // Se borra el cliente 5 (Carlos), que no tiene préstamos asociados en data.sql
+    public static final Long DELETE_CUSTOMER_ID = 5L;
 
     @Test
     public void deleteWithExistsIdShouldDeleteCustomer() {
