@@ -1,9 +1,15 @@
 package com.ccsw.tutorial.game;
 
+import org.springframework.data.jpa.domain.Specification;
+
 import com.ccsw.tutorial.common.criteria.SearchCriteria;
 import com.ccsw.tutorial.game.model.Game;
-import jakarta.persistence.criteria.*;
-import org.springframework.data.jpa.domain.Specification;
+
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 public class GameSpecification implements Specification<Game> {
 
@@ -16,7 +22,7 @@ public class GameSpecification implements Specification<Game> {
         this.criteria = criteria;
     }
 
-    // Construye la condición de búsqueda, si el valor es null no aplica filtro
+    // Construye la condiciÃ³n de bÃºsqueda, si el valor es null no aplica filtro
     @Override
     public Predicate toPredicate(Root<Game> root, CriteriaQuery<?> query, CriteriaBuilder builder) {
         if (criteria.getOperation().equalsIgnoreCase(":") && criteria.getValue() != null) {
@@ -31,7 +37,7 @@ public class GameSpecification implements Specification<Game> {
         return null;
     }
 
-    // Navega por campos anidados separados por punto 
+    // Navega por campos anidados separados por punto
     // "category.id" -> root.get("category").get("id")
     private Path<String> getPath(Root<Game> root) {
         String key = criteria.getKey();

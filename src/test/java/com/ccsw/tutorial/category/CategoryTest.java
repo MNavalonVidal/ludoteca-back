@@ -1,20 +1,24 @@
 package com.ccsw.tutorial.category;
 
-import com.ccsw.tutorial.category.model.Category;
-import com.ccsw.tutorial.category.model.CategoryDto;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import com.ccsw.tutorial.category.model.Category;
+import com.ccsw.tutorial.category.model.CategoryDto;
 
 @ExtendWith(MockitoExtension.class)
 public class CategoryTest {
@@ -49,7 +53,6 @@ public class CategoryTest {
 
         assertNull(category);
     }
-
 
     @Test
     public void findAllShouldReturnAllCategories() {
@@ -108,6 +111,5 @@ public class CategoryTest {
 
         verify(categoryRepository).deleteById(EXISTS_CATEGORY_ID);
     }
-
 
 }

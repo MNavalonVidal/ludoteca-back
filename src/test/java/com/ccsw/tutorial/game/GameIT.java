@@ -50,12 +50,13 @@ public class GameIT {
     @Autowired
     private TestRestTemplate restTemplate;
 
-    ParameterizedTypeReference<List<GameDto>> responseType = new ParameterizedTypeReference<List<GameDto>>(){};
+    ParameterizedTypeReference<List<GameDto>> responseType = new ParameterizedTypeReference<List<GameDto>>() {
+    };
 
-    private String getUrlWithParams(){
+    private String getUrlWithParams() {
         return UriComponentsBuilder.fromUriString(LOCALHOST + port + SERVICE_PATH)
-                .queryParam(TITLE_PARAM, "{" + TITLE_PARAM +"}")
-                .queryParam(CATEGORY_ID_PARAM, "{" + CATEGORY_ID_PARAM +"}")
+                .queryParam(TITLE_PARAM, "{" + TITLE_PARAM + "}")
+                .queryParam(CATEGORY_ID_PARAM, "{" + CATEGORY_ID_PARAM + "}")
                 .encode()
                 .toUriString();
     }

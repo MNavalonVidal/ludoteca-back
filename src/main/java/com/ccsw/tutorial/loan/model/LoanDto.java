@@ -1,9 +1,9 @@
 package com.ccsw.tutorial.loan.model;
 
+import java.time.LocalDate;
+
 import com.ccsw.tutorial.customer.model.CustomerDto;
 import com.ccsw.tutorial.game.model.GameDto;
-
-import java.time.LocalDate;
 
 public class LoanDto {
 

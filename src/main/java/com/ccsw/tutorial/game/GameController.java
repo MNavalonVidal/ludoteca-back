@@ -1,15 +1,23 @@
 package com.ccsw.tutorial.game;
 
-import com.ccsw.tutorial.game.model.Game;
-import com.ccsw.tutorial.game.model.GameDto;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.stream.Collectors;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ccsw.tutorial.game.model.Game;
+import com.ccsw.tutorial.game.model.GameDto;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 /**
  * @author ccsw
@@ -37,7 +45,7 @@ public class GameController {
     @Operation(summary = "Find", description = "Method that return a filtered list of Games")
     @RequestMapping(path = "", method = RequestMethod.GET)
     public List<GameDto> find(@RequestParam(value = "title", required = false) String title,
-                              @RequestParam(value = "idCategory", required = false) Long idCategory) {
+            @RequestParam(value = "idCategory", required = false) Long idCategory) {
 
         // Trae los juegos filtrados por título y/o categoría desde el servicio
         List<Game> games = gameService.find(title, idCategory);
@@ -53,7 +61,7 @@ public class GameController {
      * @param dto datos de la entidad
      */
     @Operation(summary = "Save or Update", description = "Method that saves or updates a Game")
-    @RequestMapping(path = { "", "/{id}" }, method = RequestMethod.PUT)
+    @RequestMapping(path = {"", "/{id}"}, method = RequestMethod.PUT)
     public void save(@PathVariable(name = "id", required = false) Long id, @RequestBody GameDto dto) {
 
         // Guarda el juego nuevo si id es null o modifica el existente

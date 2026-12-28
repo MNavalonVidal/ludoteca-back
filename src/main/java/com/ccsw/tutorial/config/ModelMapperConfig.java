@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Configuration;
  * @author ccsw
  *
  */
-
 @Configuration
 public class ModelMapperConfig {
 

@@ -1,12 +1,14 @@
 package com.ccsw.tutorial.customer;
 
-import com.ccsw.tutorial.customer.model.Customer;
-import com.ccsw.tutorial.customer.model.CustomerDto;
-import jakarta.transaction.Transactional;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.ccsw.tutorial.customer.model.Customer;
+import com.ccsw.tutorial.customer.model.CustomerDto;
+
+import jakarta.transaction.Transactional;
 
 /**
  * @author ccsw
@@ -66,7 +68,7 @@ public class CustomerServiceImpl implements CustomerService {
 
             customer = new Customer();
 
-        // Si hay id es una modificación
+            // Si hay id es una modificación
         } else {
 
             // Si hay un cliente con ese nombre y no es el mismo que se está editando, lanza error de validación
@@ -100,7 +102,7 @@ public class CustomerServiceImpl implements CustomerService {
     public void delete(Long id) throws Exception {
 
         // Comprueba si el cliente existe en la base de datos, si no existe lanza error
-        if(this.get(id) == null){
+        if (this.get(id) == null) {
             throw new Exception("Not exists");
         }
 

@@ -1,9 +1,10 @@
 package com.ccsw.tutorial.customer;
 
-import com.ccsw.tutorial.customer.model.Customer;
+import java.util.Optional;
+
 import org.springframework.data.repository.CrudRepository;
 
-import java.util.Optional;
+import com.ccsw.tutorial.customer.model.Customer;
 
 public interface CustomerRepository extends CrudRepository<Customer, Long> {
 

@@ -41,7 +41,8 @@ public class AuthorIT {
     @Autowired
     private TestRestTemplate restTemplate;
 
-    ParameterizedTypeReference<ResponsePage<AuthorDto>> responseTypePage = new ParameterizedTypeReference<ResponsePage<AuthorDto>>(){};
+    ParameterizedTypeReference<ResponsePage<AuthorDto>> responseTypePage = new ParameterizedTypeReference<ResponsePage<AuthorDto>>() {
+    };
 
     @Test
     public void findFirstPageWithFiveSizeShouldReturnFirstFiveResults() {
@@ -71,7 +72,8 @@ public class AuthorIT {
         assertEquals(elementsCount, response.getBody().getContent().size());
     }
 
-    ParameterizedTypeReference<List<AuthorDto>> responseTypeList = new ParameterizedTypeReference<List<AuthorDto>>(){};
+    ParameterizedTypeReference<List<AuthorDto>> responseTypeList = new ParameterizedTypeReference<List<AuthorDto>>() {
+    };
 
     @Test
     public void findAllShouldReturnAllAuthor() {

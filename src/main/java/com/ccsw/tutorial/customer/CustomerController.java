@@ -1,16 +1,25 @@
 package com.ccsw.tutorial.customer;
 
-import com.ccsw.tutorial.customer.model.Customer;
-import com.ccsw.tutorial.customer.model.CustomerDto;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import com.ccsw.tutorial.customer.model.Customer;
+import com.ccsw.tutorial.customer.model.CustomerDto;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 /**
  * @author ccsw
@@ -53,7 +62,7 @@ public class CustomerController {
      */
     @Operation(summary = "Save or Update", description = "Method that saves or updates a Customer"
     )
-    @RequestMapping(path = { "", "/{id}" }, method = RequestMethod.PUT)
+    @RequestMapping(path = {"", "/{id}"}, method = RequestMethod.PUT)
     public void save(@PathVariable(name = "id", required = false) Long id, @RequestBody CustomerDto dto) {
 
         // Guarda el cliente nuevo si id es null o modifica el existente

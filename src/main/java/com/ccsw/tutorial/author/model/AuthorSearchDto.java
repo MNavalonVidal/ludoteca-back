@@ -6,7 +6,6 @@ import com.ccsw.tutorial.common.pagination.PageableRequest;
  * @author ccsw
  *
  */
-
 // Es una clase aparte de AuthorDto porque aquí van los datos de búsqueda/paginación (y posibles filtros), no los datos de un autor
 public class AuthorSearchDto {
 

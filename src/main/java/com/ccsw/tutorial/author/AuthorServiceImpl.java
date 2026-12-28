@@ -1,15 +1,17 @@
 package com.ccsw.tutorial.author;
 
-import com.ccsw.tutorial.author.model.Author;
-import com.ccsw.tutorial.author.model.AuthorDto;
-import com.ccsw.tutorial.author.model.AuthorSearchDto;
-import jakarta.transaction.Transactional;
+import java.util.List;
+
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.ccsw.tutorial.author.model.Author;
+import com.ccsw.tutorial.author.model.AuthorDto;
+import com.ccsw.tutorial.author.model.AuthorSearchDto;
+
+import jakarta.transaction.Transactional;
 
 /**
  * @author ccsw
@@ -81,7 +83,7 @@ public class AuthorServiceImpl implements AuthorService {
     public void delete(Long id) throws Exception {
 
         // Comprueba si el autor existe en la base de datos, si no existe lanza error
-        if(this.get(id) == null){
+        if (this.get(id) == null) {
             throw new Exception("Not exists");
         }
 

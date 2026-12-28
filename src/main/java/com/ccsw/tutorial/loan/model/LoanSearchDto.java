@@ -1,7 +1,8 @@
 package com.ccsw.tutorial.loan.model;
 
-import com.ccsw.tutorial.common.pagination.PageableRequest;
 import java.time.LocalDate;
+
+import com.ccsw.tutorial.common.pagination.PageableRequest;
 
 public class LoanSearchDto {
 

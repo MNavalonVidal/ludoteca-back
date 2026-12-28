@@ -1,12 +1,14 @@
 package com.ccsw.tutorial.category;
 
-import com.ccsw.tutorial.category.model.Category;
-import com.ccsw.tutorial.category.model.CategoryDto;
-import jakarta.transaction.Transactional;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.ccsw.tutorial.category.model.Category;
+import com.ccsw.tutorial.category.model.CategoryDto;
+
+import jakarta.transaction.Transactional;
 
 /**
  * @author ccsw
@@ -67,7 +69,7 @@ public class CategoryServiceImpl implements CategoryService {
     public void delete(Long id) throws Exception {
 
         // Comprueba si la categoría existe en la base de datos, si no existe lanza error
-        if(this.get(id) == null){
+        if (this.get(id) == null) {
             throw new Exception("Not exists");
         }
 

@@ -1,9 +1,9 @@
 package com.ccsw.tutorial.game;
 
+import java.util.List;
+
 import com.ccsw.tutorial.game.model.Game;
 import com.ccsw.tutorial.game.model.GameDto;
-
-import java.util.List;
 
 /**
  * @author ccsw
@@ -23,7 +23,8 @@ public interface GameService {
     List<Game> find(String title, Long idCategory);
 
     /**
-     * Guarda o modifica un juego, dependiendo de si el identificador está o no informado
+     * Guarda o modifica un juego, dependiendo de si el identificador está o no
+     * informado
      *
      * @param id PK de la entidad
      * @param dto datos de la entidad

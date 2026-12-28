@@ -1,21 +1,35 @@
 package com.ccsw.tutorial.loan;
 
-import com.ccsw.tutorial.loan.model.Loan;
-import com.ccsw.tutorial.loan.model.LoanDto;
-import com.ccsw.tutorial.loan.model.LoanSearchDto;
+import java.util.List;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import com.ccsw.tutorial.loan.model.Loan;
+import com.ccsw.tutorial.loan.model.LoanDto;
+import com.ccsw.tutorial.loan.model.LoanSearchDto;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 /**
  * @author ccsw
  *
  */
+@Tag(name = "Loan", description = "API of Loan")
 @RestController
 @RequestMapping("/loan")
 @CrossOrigin(origins = "*")
@@ -33,6 +47,7 @@ public class LoanController {
      * @param dto dto de búsqueda y paginación
      * @return {@link Page} de {@link LoanDto}
      */
+    @Operation(summary = "Find Page", description = "Method that return a filtered page of Loans")
     @PostMapping
     public Page<LoanDto> findPage(@RequestBody LoanSearchDto dto) {
 
@@ -56,6 +71,7 @@ public class LoanController {
      * @param id PK de la entidad
      * @param dto datos de la entidad
      */
+    @Operation(summary = "Save or Update", description = "Method that saves or updates a Loan")
     @PutMapping({"", "/{id}"})
     public void save(@PathVariable(name = "id", required = false) Long id, @RequestBody LoanDto dto) {
 
@@ -68,6 +84,7 @@ public class LoanController {
      *
      * @param id PK de la entidad
      */
+    @Operation(summary = "Delete", description = "Method that deletes a Loan")
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) throws Exception {
         // Elimina el préstamo por su id

@@ -1,24 +1,30 @@
 package com.ccsw.tutorial.loan;
 
-import com.ccsw.tutorial.loan.model.Loan;
-import com.ccsw.tutorial.loan.model.LoanDto;
-import jakarta.transaction.Transactional;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.stereotype.Service;
-import com.ccsw.tutorial.loan.model.LoanSearchDto;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+
 import com.ccsw.tutorial.customer.CustomerService;
-import com.ccsw.tutorial.game.GameService;
 import com.ccsw.tutorial.customer.model.Customer;
+import com.ccsw.tutorial.game.GameService;
 import com.ccsw.tutorial.game.model.Game;
-import java.time.temporal.ChronoUnit;
-import java.time.LocalDate;
-import java.util.List;
+import com.ccsw.tutorial.loan.model.Loan;
+import com.ccsw.tutorial.loan.model.LoanDto;
+import com.ccsw.tutorial.loan.model.LoanSearchDto;
+
+import jakarta.transaction.Transactional;
 
 @Service
 @Transactional
 public class LoanServiceImpl implements LoanService {
+
+    private static final int MAX_DURATION_DAYS = 14;
+    private static final int MAX_DAILY_GAMES_PER_CUSTOMER = 2;
 
     @Autowired
     CustomerService customerService;
@@ -92,12 +98,12 @@ public class LoanServiceImpl implements LoanService {
             throw new IllegalArgumentException("La fecha de fin no puede ser anterior a la fecha de inicio");
         }
 
-        // Calcula los días entre la fecha de inicio y la fecha de fin
-        long days = ChronoUnit.DAYS.between(dto.getStartDate(), dto.getEndDate());
+        // Calcula los días entre la fecha de inicio y la fecha de fin (incluyendo ambos días)
+        long days = ChronoUnit.DAYS.between(dto.getStartDate(), dto.getEndDate()) + 1;
 
-        // Si supera 14 días contando inicio y fin lanza error de validación
-        if (days > 13) {
-            throw new IllegalArgumentException("El préstamo no puede superar los 14 días");
+        // Si supera el máximo de 14 días lanza error de validación
+        if (days > MAX_DURATION_DAYS) {
+            throw new IllegalArgumentException("El préstamo no puede superar los " + MAX_DURATION_DAYS + " días");
         }
 
         // Comprueba si el juego ya está prestado en alguna fecha de ese rango
@@ -144,8 +150,8 @@ public class LoanServiceImpl implements LoanService {
                             && !existingLoan.getEndDate().isBefore(currentDay))
                     .count();
 
-            if (activeLoans >= 2) {
-                throw new IllegalArgumentException("El cliente no puede tener más de 2 juegos prestados el mismo día");
+            if (activeLoans >= MAX_DAILY_GAMES_PER_CUSTOMER) {
+                throw new IllegalArgumentException("El cliente no puede tener más de " + MAX_DAILY_GAMES_PER_CUSTOMER + " juegos prestados el mismo día");
             }
         }
 
@@ -171,4 +177,5 @@ public class LoanServiceImpl implements LoanService {
         // Elimina el préstamo de la base de datos por su id
         loanRepository.deleteById(id);
     }
+
 }

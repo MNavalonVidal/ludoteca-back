@@ -1,22 +1,27 @@
 package com.ccsw.tutorial.customer;
 
-import com.ccsw.tutorial.customer.CustomerRepository;
-import com.ccsw.tutorial.customer.CustomerServiceImpl;
-import com.ccsw.tutorial.customer.model.Customer;
-import com.ccsw.tutorial.customer.model.CustomerDto;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import static org.mockito.ArgumentMatchers.any;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import com.ccsw.tutorial.customer.model.Customer;
+import com.ccsw.tutorial.customer.model.CustomerDto;
 
 @ExtendWith(MockitoExtension.class)
 public class CustomerTest {
@@ -51,7 +56,6 @@ public class CustomerTest {
 
         assertNull(customer);
     }
-
 
     @Test
     public void findAllShouldReturnAllCustomers() {
@@ -158,6 +162,5 @@ public class CustomerTest {
 
         verify(customerRepository, never()).save(any(Customer.class));
     }
-
 
 }
